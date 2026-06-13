@@ -15,15 +15,15 @@ export default defineConfig(({ mode }) => {
     ],
     
     build: {
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            vendor: ["react", "react-dom"],
-            animations: ["framer-motion"],
-            icons: ["lucide-react"],
-          },
-        },
-      },
+     rollupOptions: {
+  output: {
+    manualChunks(id) {
+      if (id.includes("react")) return "vendor";
+      if (id.includes("framer-motion")) return "animations";
+      if (id.includes("lucide-react")) return "icons";
+    },
+  },
+},
       target: "es2020",
       minify: "terser",
       terserOptions: {
